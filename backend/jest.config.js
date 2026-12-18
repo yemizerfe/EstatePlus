@@ -20,7 +20,6 @@ module.exports = {
   ],
   coverageDirectory: 'coverage',
   coverageReporters: ['text', 'lcov', 'html'],
-  setupFilesAfterFramework: [],
   testTimeout: 30000,
   verbose: true,
 };

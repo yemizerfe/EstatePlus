@@ -6,7 +6,7 @@ The platform brings together property information, market indicators, and extern
 
 ## Live Deployment
 
-[EstatePlus — Live Application](https://estateplus-realestate-intelligence.netlify.app)
+[EstatePlus - Live Application](https://estateplus-realestate-intelligence.netlify.app)
 
 ## Features
 
@@ -21,12 +21,14 @@ The platform brings together property information, market indicators, and extern
 
 ## Technology Stack
 
-- **Node.js**
-- **Express.js**
-- **TypeScript**
-- **PostgreSQL**
-- **Docker**
-- **REST APIs**
+- **Backend:** Node.js, Express.js, TypeScript, Prisma, Zod, JWT with role-based permissions
+- **Frontend:** React 18, TypeScript, Vite, React Query, React Router, Tailwind CSS, Recharts, Leaflet
+- **Data:** PostgreSQL (with PostGIS extensions), Redis cache
+- **Messaging (optional):** RabbitMQ job queue with an in-process fallback; Kafka event publishing when `KAFKA_BROKERS` is set
+- **AI:** OpenAI client for market-context analysis (`OPENAI_API_KEY`, optional)
+- **Operations:** Docker Compose, Prometheus metrics (`/metrics`), Swagger docs (`/api/v1/docs`)
+
+Further design notes live in `backend/docs/` (`RBAC.md`, `FORECASTING.md`, `SCENARIOS.md`, `DATA_IMPORT.md`).
 
 ## Data Sources
 
@@ -41,26 +43,26 @@ External data is processed and organized within the application to support marke
 
 ```text
                  External Data Sources
-                         │
-                         ▼
-              ┌─────────────────────┐
-              │   EstatePlus API    │
-              │ Node.js + Express   │
-              │    + TypeScript     │
-              └──────────┬──────────┘
-                         │
-                         ▼
-              ┌─────────────────────┐
-              │     PostgreSQL      │
-              │   Market & Property │
-              │        Data         │
-              └──────────┬──────────┘
-                         │
-                         ▼
-              ┌─────────────────────┐
-              │  Market Insights    │
-              │   & Dashboards      │
-              └─────────────────────┘
+                         |
+                         v
+              +---------------------+
+              |   EstatePlus API    |
+              | Node.js + Express   |
+              |    + TypeScript     |
+              +----------+----------+
+                         |
+                         v
+              +---------------------+
+              |     PostgreSQL      |
+              |   Market & Property |
+              |        Data         |
+              +----------+----------+
+                         |
+                         v
+              +---------------------+
+              |  Market Insights    |
+              |   & Dashboards      |
+              +---------------------+
 ```
 
 ## Running with Docker
@@ -76,7 +78,7 @@ Install:
 
 ```bash
 git clone https://github.com/yemizerfe/EstatePlus.git
-cd estateplus
+cd EstatePlus
 ```
 
 ### 2. Configure the environment
@@ -86,7 +88,7 @@ cp backend/.env.production.example .env
 # then set JWT_SECRET and JWT_REFRESH_SECRET in .env
 ```
 
-For Neon, also set `DATABASE_URL` to Neon’s pooled connection string and
+For Neon, also set `DATABASE_URL` to Neon's pooled connection string and
 `DIRECT_URL` to its direct (non-pooled) connection string. Prisma uses the
 direct URL for database migrations. Both connections must target the same Neon
 database and include `sslmode=require`. If these values are blank, Compose uses
@@ -156,6 +158,21 @@ frontend/            React SPA, nginx config, Dockerfile, .gitignore
 Every application file lives in `backend/` or `frontend/`. The root keeps only the
 Compose stack and repository files; `.env` is created at the root from
 `backend/.env.production.example` because Docker Compose reads it there.
+
+## Tests and checks
+
+```bash
+cd backend
+npm ci
+npx prisma generate       # generates the Prisma client types
+npm run type-check        # tsc --noEmit
+npm test                  # Jest unit tests in tests/unit
+cd ../frontend
+npm ci
+npm run build             # tsc && vite build
+```
+
+Unit tests cover the pure parts of the backend: statistics and forecasting helpers (`shared/utils/statistics.ts`), pagination parsing, the error hierarchy, and the role/permission matrix (`middleware/authorize.ts`). CI (`.github/workflows/ci.yml`) runs the backend type-check, the Jest suite, and the frontend production build on each push and pull request.
 
 ## Development
 

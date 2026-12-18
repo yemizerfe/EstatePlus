@@ -3,6 +3,7 @@ node_modules/
 
 # Build output
 dist/
+build/
 *.tsbuildinfo
 
 # Environment files (examples stay tracked)
@@ -11,7 +12,16 @@ dist/
 !.env.example
 
 # Logs
+logs/
 *.log
 
 # Coverage
 coverage/
+.nyc_output/
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

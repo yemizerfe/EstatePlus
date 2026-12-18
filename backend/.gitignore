@@ -3,6 +3,7 @@ node_modules/
 
 # Build output
 dist/
+build/
 *.tsbuildinfo
 
 # Environment files (examples and templates stay tracked)
@@ -12,46 +13,30 @@ dist/
 !.env.production.example
 
 # Runtime data written by the app
-uploads/
+uploads/*
+!uploads/.gitkeep
 .bina-sync-state.json
 
 # Logs
+logs/
 *.log
 
-# Scratch output
+# Scratch output and caches
 tmp/
 tmp-*
 tmp_*
-tsc-*.json
-coverage/
-.nyc_output/
-
-# Dependencies
-node_modules/
-
-# Build output
-dist/
-build/
-coverage/
-
-
-
-# Logs
-*.log
-logs/
-
-# Runtime data
-uploads/*
-!uploads/.gitkeep
-
-# Cache and temporary files
-.cache/
-.tmp/
 temp/
-*.tsbuildinfo
-
-# Testing artifacts
+.tmp/
+tsc-*.json
+.cache/
+coverage/
 .nyc_output/
+
+# Local database files
+*.sqlite
+*.sqlite3
+*.db
+prisma/*.db
 
 # IDE and OS files
 .idea/
@@ -59,11 +44,3 @@ temp/
 !.vscode/extensions.json
 .DS_Store
 Thumbs.db
-
-# Local database files
-*.sqlite
-*.sqlite3
-*.db
-
-# Prisma local development artifacts
-prisma/*.db

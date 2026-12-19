@@ -2,7 +2,6 @@
 # backend/.gitignore and frontend/.gitignore cover the app folders.
 .env
 .env.*
-!.env.example
 
 # Dependencies and build output
 node_modules/

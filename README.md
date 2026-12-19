@@ -1,6 +1,6 @@
 # EstatePlus
 
-![EstatePlus home page](docs/screenshot.jpg)
+<p align="center"><img src="docs/screenshot.jpg" alt="EstatePlus home page" /></p>
 
 EstatePlus is a real estate market intelligence platform designed to organize property data and provide useful insights into the Addis Ababa real estate market.
 

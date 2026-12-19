@@ -6,10 +6,9 @@ dist/
 build/
 *.tsbuildinfo
 
-# Environment files (examples stay tracked)
+# Environment files
 .env
 .env.*
-!.env.example
 
 # Logs
 logs/

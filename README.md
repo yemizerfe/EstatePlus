@@ -84,8 +84,7 @@ cd EstatePlus
 ### 2. Configure the environment
 
 ```bash
-cp backend/.env.production.example .env
-# then set JWT_SECRET and JWT_REFRESH_SECRET in .env
+# create .env at the repository root and set JWT_SECRET and JWT_REFRESH_SECRET
 ```
 
 For Neon, also set `DATABASE_URL` to Neon's pooled connection string and
@@ -156,8 +155,8 @@ frontend/            React SPA, nginx config, Dockerfile, .gitignore
 ```
 
 Every application file lives in `backend/` or `frontend/`. The root keeps only the
-Compose stack and repository files; `.env` is created at the root from
-`backend/.env.production.example` because Docker Compose reads it there.
+Compose stack and repository files; `.env` is created at the root because Docker
+Compose reads it there.
 
 ## Tests and checks
 

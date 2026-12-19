@@ -6,11 +6,9 @@ dist/
 build/
 *.tsbuildinfo
 
-# Environment files (examples and templates stay tracked)
+# Environment files
 .env
 .env.*
-!.env.example
-!.env.production.example
 
 # Runtime data written by the app
 uploads/*
